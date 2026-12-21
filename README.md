@@ -37,3 +37,7 @@ python src/predict.py artist prepared_artists.csv artist_forecasts.csv
 Outputs are the nonnegative next-week score in chart points normalized by chart depth, and the probability of exit. For an eligible unit-normalized 512-dimensional thumbnail embedding, the training PCA projection is `(embedding - mean) @ components.T` using the two arrays in `models/clip_pca.npz`. Artist inputs pool the resulting song-level coordinates using the current chart scores.
 
 The [checkpoint verification results](results/model_verification.csv) report MAE, Brier score and average precision on validation, test and follow-up observations. These files contain aggregate results. Individual observations, embeddings and predictions remain private. Other model comparisons and rolling-window fits are reported in the [benchmark results](results/benchmark_metrics.csv).
+
+## Linked song and byline exits
+
+The [replication guide](experiments/exit_consistency/) covers the projection, Product baseline, five-seed CPU ablation and temporal block bootstrap. The [aggregate results](experiments/exit_consistency/results/) support verification without access to individual observations. Refitting requires restricted inputs.
