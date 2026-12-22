@@ -40,4 +40,6 @@ The [checkpoint verification results](results/model_verification.csv) report MAE
 
 ## Linked song and byline exits
 
-The [replication guide](experiments/exit_consistency/) covers the projection, Product baseline, five-seed CPU ablation and temporal block bootstrap. The [aggregate results](experiments/exit_consistency/results/) support verification without access to individual observations. Refitting requires restricted inputs.
+The [replication guide](experiments/exit_consistency/) covers the chart-only comparison of Trees, MOVE, LIST and JOINT, the projection and clipping repairs, the Product baseline, the five-seed JOINT ablation, and the paired temporal block bootstrap. The [aggregate results](experiments/exit_consistency/results/) include weekly totals and per-seed summaries.
+
+The [feature dictionary](data/feature_dictionary.csv), [schemas](data/), [source code](src/), synthetic example, four fitted baseline models, PCA transform, and verification results accompany the study. The checks in the replication guide work from aggregate outputs. Empirical refitting requires authorized chart data and the original thumbnails for visual models. Individual records, feature values, and predictions are restricted.

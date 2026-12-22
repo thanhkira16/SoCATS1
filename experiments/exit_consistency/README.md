@@ -2,7 +2,14 @@
 
 The benchmark uses a full printed credit, including collaborators, as one byline. A chart issue is usable only when its required dates are observed. The release date follows the start of the next tracking week. These are next-issue forecasts evaluated retrospectively.
 
-## What changed
+## Chart-only models
+
+- **Trees** fits separate histogram gradient boosting classifiers at the song and byline levels using four historical scores and chart identity.
+- **MOVE** predicts exit and the rank distribution conditional on survival. It uses recent score changes and penalizes large rank moves.
+- **LIST** adds self-attention across songs on the same chart.
+- **JOINT** adds byline pooling and a bounded probability that all current songs exit. It accounts for the chance that another title keeps the byline on the chart.
+
+## Forecast consistency
 
 The same byline cannot leave the chart if any of its current title keys stays. Its estimated exit risk must be at most each member song’s exit risk. Separate histogram gradient boosters broke this rule in 3,860 of 9,007 rolling byline windows and 793 of 1,917 fixed test windows. A least-squares projection corrected all of them without retraining. In a group with one song, the inconsistent pair 0.20 for the title and 0.40 for the byline becomes 0.30 for both. See [project in scoring.py](scoring.py) and the argument in the paper. The projection guarantee covers combined squared error. On the rolling dates song Brier increased by 0.000020 and byline Brier decreased by 0.000477.
 
@@ -58,7 +65,7 @@ $gpu = ".\work\socats-cuda\Scripts\python.exe"
 ```
 
 Only the code and aggregate reports accompany this extension. Keep private predictions, generated arrays and raw records within the authorized research workspace.
-## Additional CPU analyses for Section 4.5
+## Additional analyses for Section 4.5
 
 Use CPython 3.11 and the separate audit environment below. Run from the project root.
 The frozen GPU study retains its original requirements and results.
@@ -83,7 +90,7 @@ in work/exit_consistency/bins.png. The CPU ablation takes the longest. Adjust wo
 & $python experiments/exit_consistency/verify_cpu.py
 ~~~
 
-### Matched JOINT fits
+### JOINT ablation on 4,157 test rows
 
 The five seeds are 831, 1831, 2831, 3831 and 4831. Each seed resets PyTorch before each fit.
 All fits use the first 599 training issues, skip validation and score the same 14 test weeks
@@ -116,4 +123,4 @@ product_weekly.csv supplies aggregate losses and training rates. block_sensitivi
 contains 10,000 paired circular draws (seed 42) for each period, contrast and length.
 Intervals use the 2.5th and 97.5th percentiles, conditional on the fitted models.
 Table 9 retains its eight original contrasts with tail probabilities 0.025/8 and 1-0.025/8.
-The product and CPU checks are exploratory and outside that family.
+The Product and JOINT ablation comparisons are exploratory and outside that family.
